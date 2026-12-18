@@ -1,26 +1,22 @@
 import { env } from '../config/env.js';
+import { errorResponse } from '../utils/response.js';
 
 export function notFoundHandler(req, res) {
-  res.status(404).json({
-    success: false,
+  return errorResponse(res, {
+    statuscode: 404,
     message: `Route ${req.method} ${req.originalUrl} not found`,
+    data: null,
   });
 }
 
 export function errorHandler(err, req, res, next) {
-  const statusCode = err.statusCode || 500;
-  const payload = {
-    success: false,
-    message: err.message || 'Internal Server Error',
-  };
+  const statuscode = err.statusCode || 500;
+  const message = err.message || 'Internal Server Error';
+  const data = err.details || null;
 
-  if (err.details) {
-    payload.details = err.details;
+  if (env.nodeEnv === 'development' && statuscode >= 500) {
+    console.error(err.stack);
   }
 
-  if (env.nodeEnv === 'development' && statusCode >= 500) {
-    payload.stack = err.stack;
-  }
-
-  res.status(statusCode).json(payload);
+  return errorResponse(res, { statuscode, message, data });
 }

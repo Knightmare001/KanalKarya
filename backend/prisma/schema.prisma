@@ -6,3 +6,35 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+model User {
+  id        String   @id @db.VarChar(50)
+  username  String   @unique @db.VarChar(100)
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  bio       String?  @db.Text
+  avatarUrl String?  @map("avatar_url") @db.Text
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  posts Post[]
+
+  @@map("users")
+}
+
+model Post {
+  id          String   @id @db.VarChar(50)
+  userId      String   @map("user_id") @db.VarChar(50)
+  title       String   @db.VarChar(255)
+  description String?  @db.Text
+  mediaType   String   @map("media_type") @db.VarChar(50)
+  mediaUrl    String   @map("media_url") @db.Text
+  coverUrl    String?  @map("cover_url") @db.Text
+  status      String   @default("draft") @db.VarChar(50)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("posts")
+}
