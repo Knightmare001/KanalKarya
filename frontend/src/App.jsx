@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import GalleryPage from './pages/GalleryPage';
+import HomePage from './pages/HomePage';
 import LoginPage from './pages/LoginPage';
 import MyPostsPage from './pages/MyPostsPage';
 import PostDetailPage from './pages/PostDetailPage';
@@ -18,24 +19,11 @@ export default function App() {
           <Navbar />
           <main className="flex-1">
             <Routes>
+              <Route path="/" element={<HomePage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
-              <Route
-                path="/"
-                element={
-                  <ProtectedRoute>
-                    <GalleryPage />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/posts/:id"
-                element={
-                  <ProtectedRoute>
-                    <PostDetailPage />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/gallery" element={<GalleryPage />} />
+              <Route path="/posts/:id" element={<PostDetailPage />} />
               <Route
                 path="/my-posts"
                 element={

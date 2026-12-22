@@ -72,7 +72,7 @@ export default function PostDetailPage() {
             {error || 'Karya tidak ditemukan.'}
           </p>
           <Link
-            to="/"
+            to="/gallery"
             className="mt-4 min-h-[44px] inline-flex items-center rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800"
           >
             Kembali ke Galeri
@@ -86,7 +86,7 @@ export default function PostDetailPage() {
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-10">
       <div className="mb-6">
         <Link
-          to="/"
+          to="/gallery"
           className="inline-flex min-h-[44px] items-center text-sm font-medium text-blue-700 hover:underline"
         >
           Kembali ke Galeri
@@ -116,7 +116,7 @@ export default function PostDetailPage() {
             <p className="text-sm text-slate-600">
               Oleh{' '}
               <Link
-                to={`/?user_id=${encodeURIComponent(post.user?.id || '')}&creator=${encodeURIComponent(post.user?.username || '')}`}
+                to={`/gallery?user_id=${encodeURIComponent(post.user?.id || '')}&creator=${encodeURIComponent(post.user?.username || '')}`}
                 className="font-medium text-blue-800 hover:underline"
               >
                 {post.user?.username || 'Anonim'}
