@@ -30,7 +30,7 @@ model Post {
   mediaType   String   @map("media_type") @db.VarChar(50)
   mediaUrl    String   @map("media_url") @db.Text
   coverUrl    String?  @map("cover_url") @db.Text
-  status      String   @default("draft") @db.VarChar(50)
+  status      String   @default("published") @db.VarChar(50)
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
 
